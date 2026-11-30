@@ -72,6 +72,11 @@ if (sha256(copied) !== sourceHash) fail("copied file checksum does not match the
 if (copied.readUInt32BE(8) !== 13 || !copied.subarray(12, 16).equals(Buffer.from("IHDR"))) {
   fail("copied file lost its IHDR chunk header");
 }
+const copiedWidth = copied.readUInt32BE(16);
+const copiedHeight = copied.readUInt32BE(20);
+if (copiedWidth !== WANTED_WIDTH || copiedHeight !== WANTED_HEIGHT) {
+  fail(`copied file is ${copiedWidth}x${copiedHeight}, expected ${WANTED_WIDTH}x${WANTED_HEIGHT}`);
+}
 
 console.log(`main.ts: entry.png ${WANTED_WIDTH}x${WANTED_HEIGHT}, ${bytes.length} bytes, sha256 ${sourceHash}`);
 console.log(`main.ts: wrote ${target}`);
